@@ -1,7 +1,7 @@
 # ClimaPilot
 
-**Control your Midea air conditioner locally over Wi-Fi. No cloud account required.**
-**Steuere deine Midea-Klimaanlage lokal im WLAN. Ganz ohne Cloud-Konto.**
+**Local Wi-Fi control for Midea air conditioners, without a cloud account.**
+**Lokale WLAN-Steuerung für Midea-Klimaanlagen, ohne Cloud-Konto.**
 
 [![Version](https://img.shields.io/badge/version-0.6.10-blue)](https://github.com/pit711/climapilot/releases)
 [![Platform](https://img.shields.io/badge/platform-Android%208%2B-green)](#)
@@ -34,7 +34,7 @@
 
 ## English
 
-ClimaPilot is a small, ad-free Android app that talks **directly to your Midea air conditioner on the local network**. Your phone and the AC only need to be on the same Wi-Fi. Nothing is sent through a manufacturer cloud.
+ClimaPilot is an ad-free Android app that talks **directly to your Midea air conditioner on the local network**. Your phone and the AC only need to be on the same Wi-Fi. Nothing is sent through a manufacturer cloud.
 
 ### Features
 
@@ -47,11 +47,11 @@ ClimaPilot is a small, ad-free Android app that talks **directly to your Midea a
 - Swing, eco mode, prompt tone, and device-specific modes where supported: ionizer, outdoor-silent, self-clean (with a note on how long a cleaning run takes)
 - Compressor throttle where supported
 
-**One surface, every screen size**
+**Layout**
 - Phones show a single column, tablets show the device list beside the controls in two columns, with options and live status alongside
 - The tabs Control, Options, Scenes, Status and History sit at the bottom on every device
-- Fullscreen is optional: a switch under Settings, Display and price hides the system bars, which is worth it on a tablet mounted on a wall as a control panel
-- Saved devices can be renamed or removed by long-pressing them, which is handy for telling two units apart
+- Fullscreen is optional: a switch under Settings, Display and price hides the system bars, for example on a tablet mounted on a wall as a control panel
+- Saved devices can be renamed or removed by long-pressing them
 
 **Timers and automation**
 - **Sleep timer** that survives a reboot, with a live countdown notification and off-now / cancel actions
@@ -80,7 +80,7 @@ ClimaPilot is a small, ad-free Android app that talks **directly to your Midea a
 - **22 languages.** English, German, French, Italian, Spanish, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Slovak, Hungarian, Romanian, Greek, Croatian, Turkish, Ukrainian, Russian and Catalan. The app language can be picked separately from the phone language
 - Demo mode to explore the interface without a device
 
-> **Background reliability and trade-offs.** The sleep timer and the weekly planner use a Doze-proof alarm clock so they fire on time even in standby. As a side effect, Android shows the alarm-clock icon in the status bar while a timer or plan is active. When the alarm fires, the actual command runs as a background job with retries, so it also works if the app was closed in the meantime. For dependable timing, allow ClimaPilot to run in the background and disable battery optimisation under **Settings, Reliable timers**, especially on aggressive vendors such as Samsung and Xiaomi. The planner acts on your first connected AC, and saving or editing a plan never sends a command; windows only act at their scheduled start and end times.
+> **Background timers.** The sleep timer and the weekly planner use a Doze-proof alarm clock so they fire on time even in standby. As a side effect, Android shows the alarm-clock icon in the status bar while a timer or plan is active. When the alarm fires, the actual command runs as a background job with retries, so it also works if the app was closed in the meantime. For dependable timing, allow ClimaPilot to run in the background and disable battery optimisation under **Settings, Reliable timers**, especially on aggressive vendors such as Samsung and Xiaomi. The planner acts on your first connected AC, and saving or editing a plan never sends a command; windows only act at their scheduled start and end times.
 
 ### Install
 1. Download the latest `climapilot-0.6.10.apk` from the [**Releases**](https://github.com/pit711/climapilot/releases) page.
@@ -89,14 +89,14 @@ ClimaPilot is a small, ad-free Android app that talks **directly to your Midea a
 
 If automatic discovery fails, you can add a device by hand via **Manual** (IP, port, device ID).
 
-### Support development
-ClimaPilot is free and ad-free. If it saves you a trip to the remote, a small tip keeps it going:
+### Support
+ClimaPilot is free and ad-free. Tips:
 - **Ko-fi:** https://ko-fi.com/711it
 - **PayPal:** https://paypal.me/711IT
 - iOS app funding pool: https://www.paypal.com/pool/9qgPDj7E0L?sr=wccr
 
 ### Credits
-Huge thanks to **[@mill1000](https://github.com/mill1000)** and the **[midea-msmart](https://github.com/mill1000/midea-msmart)** project. ClimaPilot's entire local Midea protocol, meaning the LAN handshake, encryption, command framing and the NetHome Plus cloud token exchange, is a Kotlin port of their excellent, meticulously reverse-engineered work. Without it, this app simply wouldn't exist.
+Thanks to **[@mill1000](https://github.com/mill1000)** and the **[midea-msmart](https://github.com/mill1000/midea-msmart)** project. ClimaPilot's entire local Midea protocol, meaning the LAN handshake, encryption, command framing and the NetHome Plus cloud token exchange, is a Kotlin port of their reverse-engineered work.
 
 ### Disclaimer
 ClimaPilot is an independent project and is **not affiliated with, endorsed by, or supported by Midea**. It controls compatible air conditioners over your local Wi-Fi. Make sure your unit is correctly installed and safe to operate before sending commands. Use at your own risk; the authors accept no liability for any damage or loss. Measured values such as power draw come from the device and may be inaccurate.
@@ -105,7 +105,7 @@ ClimaPilot is an independent project and is **not affiliated with, endorsed by, 
 
 ## Deutsch
 
-ClimaPilot ist eine kleine, werbefreie Android-App, die **direkt mit deiner Midea-Klimaanlage im lokalen Netzwerk** spricht. Handy und Anlage müssen nur im selben WLAN sein. Es läuft nichts über eine Hersteller-Cloud.
+ClimaPilot ist eine werbefreie Android-App, die **direkt mit deiner Midea-Klimaanlage im lokalen Netzwerk** spricht. Handy und Anlage müssen nur im selben WLAN sein. Es läuft nichts über eine Hersteller-Cloud.
 
 ### Funktionen
 
@@ -118,11 +118,11 @@ ClimaPilot ist eine kleine, werbefreie Android-App, die **direkt mit deiner Mide
 - Swing, Eco-Modus, Signalton sowie gerätespezifische Modi, wo unterstützt: Ionisierer, Außengerät leise, Selbstreinigung (mit Hinweis, wie lange ein Reinigungslauf dauert)
 - Leistungsbegrenzung des Kompressors, wo unterstützt
 
-**Eine Oberfläche für jede Bildschirmgröße**
+**Layout**
 - Handys zeigen eine Spalte, Tablets die Geräteliste neben der Steuerung in zwei Spalten, mit Optionen und Live-Status daneben
 - Die Reiter Steuern, Optionen, Szenen, Status und Verlauf sitzen auf jedem Gerät unten
-- Vollbild ist optional: ein Schalter unter Einstellungen, Anzeige und Preis blendet die Systemleisten aus, was sich für ein Tablet lohnt, das als Bedienfeld an der Wand hängt
-- Gespeicherte Geräte lassen sich per langem Druck umbenennen oder entfernen, praktisch um zwei Anlagen zu unterscheiden
+- Vollbild ist optional: ein Schalter unter Einstellungen, Anzeige und Preis blendet die Systemleisten aus, zum Beispiel für ein Tablet, das als Bedienfeld an der Wand hängt
+- Gespeicherte Geräte lassen sich per langem Druck umbenennen oder entfernen
 
 **Timer und Automatik**
 - **Sleep-Timer**, der einen Neustart übersteht, mit Live-Countdown-Benachrichtigung und den Aktionen Jetzt aus und Abbrechen
@@ -151,7 +151,7 @@ ClimaPilot ist eine kleine, werbefreie Android-App, die **direkt mit deiner Mide
 - **22 Sprachen.** Englisch, Deutsch, Französisch, Italienisch, Spanisch, Portugiesisch, Niederländisch, Schwedisch, Dänisch, Norwegisch, Finnisch, Polnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Kroatisch, Türkisch, Ukrainisch, Russisch und Katalanisch. Die App-Sprache lässt sich getrennt von der Telefonsprache wählen
 - Demo-Modus, um die Oberfläche ohne Gerät auszuprobieren
 
-> **Hintergrund-Zuverlässigkeit und Kompromisse.** Sleep-Timer und Wochenplaner nutzen einen Doze-festen Wecker-Alarm, damit sie auch im Standby pünktlich auslösen. Als Nebeneffekt zeigt Android das Wecker-Symbol in der Statusleiste, solange ein Timer oder Plan aktiv ist. Wenn der Alarm auslöst, läuft der eigentliche Befehl als Hintergrund-Auftrag mit Wiederholungen, er funktioniert also auch, wenn die App zwischenzeitlich geschlossen wurde. Für verlässliches Timing die App im Hintergrund erlauben und die Akku-Optimierung deaktivieren, unter **Einstellungen, Zuverlässige Timer**, besonders bei aggressiven Herstellern wie Samsung und Xiaomi. Der Planer wirkt auf die erste verbundene Anlage, und das Speichern oder Bearbeiten eines Plans sendet nie einen Befehl; Fenster wirken nur zu ihren geplanten Start- und Endzeiten.
+> **Hintergrund-Timer.** Sleep-Timer und Wochenplaner nutzen einen Doze-festen Wecker-Alarm, damit sie auch im Standby pünktlich auslösen. Als Nebeneffekt zeigt Android das Wecker-Symbol in der Statusleiste, solange ein Timer oder Plan aktiv ist. Wenn der Alarm auslöst, läuft der eigentliche Befehl als Hintergrund-Auftrag mit Wiederholungen, er funktioniert also auch, wenn die App zwischenzeitlich geschlossen wurde. Für verlässliches Timing die App im Hintergrund erlauben und die Akku-Optimierung deaktivieren, unter **Einstellungen, Zuverlässige Timer**, besonders bei aggressiven Herstellern wie Samsung und Xiaomi. Der Planer wirkt auf die erste verbundene Anlage, und das Speichern oder Bearbeiten eines Plans sendet nie einen Befehl; Fenster wirken nur zu ihren geplanten Start- und Endzeiten.
 
 ### Installation
 1. Lade die aktuelle `climapilot-0.6.10.apk` von der [**Releases**](https://github.com/pit711/climapilot/releases)-Seite.
@@ -160,14 +160,14 @@ ClimaPilot ist eine kleine, werbefreie Android-App, die **direkt mit deiner Mide
 
 Falls die automatische Suche scheitert, kannst du ein Gerät per **Manuell** von Hand hinzufügen (IP, Port, Geräte-ID).
 
-### Entwicklung unterstützen
-ClimaPilot ist kostenlos und werbefrei. Wenn es dir den Weg zur Fernbedienung erspart, hält ein kleines Trinkgeld es am Leben:
+### Unterstützung
+ClimaPilot ist kostenlos und werbefrei. Trinkgeld:
 - **Ko-fi:** https://ko-fi.com/711it
 - **PayPal:** https://paypal.me/711IT
 - Sammelpool für iOS-Hardware: https://www.paypal.com/pool/9qgPDj7E0L?sr=wccr
 
 ### Danksagung
-Riesigen Dank an **[@mill1000](https://github.com/mill1000)** und das Projekt **[midea-msmart](https://github.com/mill1000/midea-msmart)**. Das komplette lokale Midea-Protokoll von ClimaPilot, also LAN-Handshake, Verschlüsselung, Befehls-Framing und der NetHome-Plus-Cloud-Token-Austausch, ist eine Kotlin-Portierung ihrer hervorragenden, akribisch reverse-engineerten Arbeit. Ohne sie würde es diese App nicht geben.
+Dank an **[@mill1000](https://github.com/mill1000)** und das Projekt **[midea-msmart](https://github.com/mill1000/midea-msmart)**. Das komplette lokale Midea-Protokoll von ClimaPilot, also LAN-Handshake, Verschlüsselung, Befehls-Framing und der NetHome-Plus-Cloud-Token-Austausch, ist eine Kotlin-Portierung ihrer reverse-engineerten Arbeit.
 
 ### Haftungsausschluss
 ClimaPilot ist ein unabhängiges Projekt und steht **in keiner Verbindung zu Midea, wird von Midea weder unterstützt noch freigegeben**. Die App steuert kompatible Klimaanlagen über dein lokales WLAN. Stelle sicher, dass dein Gerät korrekt installiert und betriebssicher ist, bevor du Befehle sendest. Die Nutzung erfolgt auf eigene Gefahr; die Autoren übernehmen keine Haftung für Schäden oder Verluste. Messwerte wie die Leistung stammen vom Gerät und können ungenau sein.
