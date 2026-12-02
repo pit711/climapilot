@@ -68,8 +68,8 @@ ClimaPilot is an ad-free Android app that talks **directly to your Midea air con
 
 **Readouts**
 - Live status: indoor and outdoor temperature, power draw, consumption and **estimated cost** (price per kWh)
-- **Energy and filter history with charts.** Power, indoor and outdoor temperature and fan level by hour, day, week, month or a chosen day, per AC; optional background recording roughly every 15 minutes. Momentary read failures are filtered out so a single failed poll no longer paints a spike into the chart
-- **Indoor temperature calibration.** Correct a sensor that reads off by up to 5 K. The corrected reading is shown everywhere with a small amber delta, **and the setpoint sent to the unit is shifted by the same whole degrees**, so the room actually reaches what you set. Saved per device
+- **Energy and filter history with charts.** Power, indoor and outdoor temperature and fan level by hour, day, week, month or a chosen day, per AC; optional background recording roughly every 15 minutes. Momentary read failures are filtered out of the chart
+- **Indoor temperature calibration.** Correct a sensor that reads off by up to 5 K. The corrected reading is shown everywhere with an amber delta, **and the setpoint sent to the unit is shifted by the same whole degrees**, so the room reaches the set temperature. Saved per device
 - **Diagnostics (beta).** Compressor frequency, current and voltage, refrigerant-circuit temperatures (T1 to T4, discharge pipe), indoor fan rpm, condensate pump and outdoor-unit watts. Opt-in per group under Settings, Beta features
 
 **More**
@@ -96,7 +96,7 @@ ClimaPilot is free and ad-free. Tips:
 - iOS app funding pool: https://www.paypal.com/pool/9qgPDj7E0L?sr=wccr
 
 ### Credits
-Thanks to **[@mill1000](https://github.com/mill1000)** and the **[midea-msmart](https://github.com/mill1000/midea-msmart)** project. ClimaPilot's entire local Midea protocol, meaning the LAN handshake, encryption, command framing and the NetHome Plus cloud token exchange, is a Kotlin port of their reverse-engineered work.
+ClimaPilot's local Midea protocol (LAN handshake, encryption, command framing and the NetHome Plus cloud token exchange) is a Kotlin port of **[midea-msmart](https://github.com/mill1000/midea-msmart)** by **[@mill1000](https://github.com/mill1000)**.
 
 ### Disclaimer
 ClimaPilot is an independent project and is **not affiliated with, endorsed by, or supported by Midea**. It controls compatible air conditioners over your local Wi-Fi. Make sure your unit is correctly installed and safe to operate before sending commands. Use at your own risk; the authors accept no liability for any damage or loss. Measured values such as power draw come from the device and may be inaccurate.
@@ -139,8 +139,8 @@ ClimaPilot ist eine werbefreie Android-App, die **direkt mit deiner Midea-Klimaa
 
 **Anzeigen**
 - Live-Status: Innen- und Außentemperatur, Leistung, Verbrauch und **geschätzte Kosten** (Preis pro kWh)
-- **Energie- und Filter-Verlauf mit Charts.** Leistung, Innen- und Außentemperatur und Lüfterstufe nach Stunde, Tag, Woche, Monat oder gewähltem Tag, pro Anlage; optionale Hintergrund-Aufzeichnung etwa alle 15 Minuten. Kurze Lese-Aussetzer werden herausgefiltert, ein einzelner fehlgeschlagener Abruf malt also keine Spitze mehr ins Diagramm
-- **Innentemperatur-Kalibrierung.** Einen Fühler korrigieren, der bis zu 5 K danebenliegt. Der korrigierte Wert erscheint überall mit einem kleinen bernsteinfarbenen Delta, **und der an das Gerät gesendete Sollwert wird um dieselben ganzen Grad verschoben**, damit der Raum wirklich erreicht, was eingestellt ist. Gilt pro Gerät
+- **Energie- und Filter-Verlauf mit Charts.** Leistung, Innen- und Außentemperatur und Lüfterstufe nach Stunde, Tag, Woche, Monat oder gewähltem Tag, pro Anlage; optionale Hintergrund-Aufzeichnung etwa alle 15 Minuten. Kurze Lese-Aussetzer werden aus dem Diagramm herausgefiltert
+- **Innentemperatur-Kalibrierung.** Einen Fühler korrigieren, der bis zu 5 K danebenliegt. Der korrigierte Wert erscheint überall mit einem bernsteinfarbenen Delta, **und der an das Gerät gesendete Sollwert wird um dieselben ganzen Grad verschoben**, damit der Raum den eingestellten Wert erreicht. Gilt pro Gerät
 - **Diagnose (Beta).** Kompressor-Frequenz, -Strom und -Spannung, Kältekreis-Temperaturen (T1 bis T4, Druckrohr), Innenlüfterdrehzahl, Kondensatpumpe und Watt des Außengeräts. Je Gruppe unter Einstellungen, Beta-Funktionen aktivierbar
 
 **Weiteres**
@@ -167,7 +167,7 @@ ClimaPilot ist kostenlos und werbefrei. Trinkgeld:
 - Sammelpool für iOS-Hardware: https://www.paypal.com/pool/9qgPDj7E0L?sr=wccr
 
 ### Danksagung
-Dank an **[@mill1000](https://github.com/mill1000)** und das Projekt **[midea-msmart](https://github.com/mill1000/midea-msmart)**. Das komplette lokale Midea-Protokoll von ClimaPilot, also LAN-Handshake, Verschlüsselung, Befehls-Framing und der NetHome-Plus-Cloud-Token-Austausch, ist eine Kotlin-Portierung ihrer reverse-engineerten Arbeit.
+Das lokale Midea-Protokoll von ClimaPilot (LAN-Handshake, Verschlüsselung, Befehls-Framing und der NetHome-Plus-Cloud-Token-Austausch) ist eine Kotlin-Portierung von **[midea-msmart](https://github.com/mill1000/midea-msmart)** von **[@mill1000](https://github.com/mill1000)**.
 
 ### Haftungsausschluss
 ClimaPilot ist ein unabhängiges Projekt und steht **in keiner Verbindung zu Midea, wird von Midea weder unterstützt noch freigegeben**. Die App steuert kompatible Klimaanlagen über dein lokales WLAN. Stelle sicher, dass dein Gerät korrekt installiert und betriebssicher ist, bevor du Befehle sendest. Die Nutzung erfolgt auf eigene Gefahr; die Autoren übernehmen keine Haftung für Schäden oder Verluste. Messwerte wie die Leistung stammen vom Gerät und können ungenau sein.
