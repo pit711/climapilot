@@ -436,4 +436,23 @@
     <string name="nav_options">Options</string>
     <string name="nav_scenes">Scènes</string>
     <string name="nav_history">Historique</string>
+    <string name="error_token_unavailable">Midea ne délivre plus de jetons d\'accès par la voie intégrée. Connectez-vous avec votre propre compte Midea (celui de l\'application MSmartHome) ou saisissez le jeton et la clé à la main. (%1$s)</string>
+    <string name="account_title">Compte Midea</string>
+    <string name="account_intro">Pour dialoguer avec %1$s, ClimaPilot a besoin une seule fois d\'un jeton de Midea. La connexion part chiffrée directement vers le serveur de Midea (mp-prod.appsmb.com, celui de l\'application MSmartHome), pas chez nous. Le mot de passe n\'est pas enregistré. Ensuite, le pilotage reste local sur votre Wi-Fi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Mot de passe</string>
+    <string name="account_sign_in">Se connecter</string>
+    <string name="account_manual">Saisir plutôt jeton et clé</string>
+    <string name="account_use_login">Se connecter plutôt avec le compte Midea</string>
+    <string name="account_manual_hint">Le jeton et la clé de %1$s sont de longues chaînes hexadécimales. Home Assistant les affiche dans l\'intégration Midea, midea-discover de msmart les affiche aussi. Aucun mot de passe nécessaire.</string>
+    <string name="account_token">Jeton</string>
+    <string name="account_key">Clé</string>
+    <string name="account_connect">Connecter</string>
+    <string name="account_open">Se connecter avec le compte Midea</string>
+    <string name="account_error_login">E-mail ou mot de passe incorrect. Il s\'agit du compte de l\'application MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Connexion réussie, mais cet appareil ne figure pas dans votre compte Midea. Ajoutez-le d\'abord dans l\'application MSmartHome, puis réessayez. (%1$s)</string>
+    <string name="account_error_rejected">Midea a fourni un jeton, mais l\'appareil le refuse. Est-il configuré dans l\'application MSmartHome avec exactement ce compte ? (%1$s)</string>
+    <string name="account_error_offline">Le serveur de Midea est injoignable. La connexion nécessite Internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Corrigé : la connexion à un nouvel appareil échouait avec « API 9999: system error ». Midea a fermé le service de jetons anonyme dont l\'application dépendait. Vous pouvez maintenant vous connecter une fois avec votre propre compte Midea (celui de l\'application MSmartHome) ou saisir le jeton et la clé à la main. Le mot de passe n\'est pas enregistré et le pilotage reste ensuite local\n•  Corrigé : un appareil brièvement injoignable ne pousse plus l\'application à demander un nouveau jeton au cloud</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

@@ -399,4 +399,23 @@
     <string name="nav_options">Επιλογές</string>
     <string name="nav_scenes">Σκηνές</string>
     <string name="nav_history">Ιστορικό</string>
+    <string name="error_token_unavailable">Η Midea δεν δίνει πλέον διακριτικά πρόσβασης μέσω της ενσωματωμένης οδού. Συνδεθείτε με τον δικό σας λογαριασμό Midea (της εφαρμογής MSmartHome) ή εισαγάγετε χειροκίνητα διακριτικό και κλειδί. (%1$s)</string>
+    <string name="account_title">Λογαριασμός Midea</string>
+    <string name="account_intro">Για να επικοινωνήσει με %1$s, το ClimaPilot χρειάζεται μία φορά ένα διακριτικό από τη Midea. Η σύνδεση πηγαίνει κρυπτογραφημένη απευθείας στον διακομιστή της Midea (mp-prod.appsmb.com, αυτόν της εφαρμογής MSmartHome), όχι σε εμάς. Ο κωδικός δεν αποθηκεύεται. Μετά ο έλεγχος μένει τοπικός στο Wi-Fi σας.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Κωδικός</string>
+    <string name="account_sign_in">Σύνδεση</string>
+    <string name="account_manual">Εισαγωγή διακριτικού και κλειδιού</string>
+    <string name="account_use_login">Σύνδεση με λογαριασμό Midea</string>
+    <string name="account_manual_hint">Το διακριτικό και το κλειδί για %1$s είναι μεγάλες δεκαεξαδικές συμβολοσειρές. Το Home Assistant τα δείχνει στην ενσωμάτωση Midea, το midea-discover του msmart τα εκτυπώνει. Δεν χρειάζεται κωδικός.</string>
+    <string name="account_token">Διακριτικό</string>
+    <string name="account_key">Κλειδί</string>
+    <string name="account_connect">Σύνδεση</string>
+    <string name="account_open">Σύνδεση με λογαριασμό Midea</string>
+    <string name="account_error_login">Λάθος e-mail ή κωδικός. Πρόκειται για τον λογαριασμό της εφαρμογής MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Η σύνδεση πέτυχε, αλλά η συσκευή δεν είναι στον λογαριασμό σας Midea. Προσθέστε την πρώτα στην εφαρμογή MSmartHome και δοκιμάστε ξανά. (%1$s)</string>
+    <string name="account_error_rejected">Η Midea έδωσε διακριτικό, αλλά η συσκευή το απορρίπτει. Είναι ρυθμισμένη στην εφαρμογή MSmartHome ακριβώς με αυτόν τον λογαριασμό; (%1$s)</string>
+    <string name="account_error_offline">Ο διακομιστής της Midea δεν είναι προσβάσιμος. Η σύνδεση χρειάζεται internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Διορθώθηκε: η σύνδεση με νέα συσκευή αποτύγχανε με \"API 9999: system error\". Η Midea έκλεισε την ανώνυμη υπηρεσία διακριτικών στην οποία βασιζόταν η εφαρμογή. Τώρα μπορείτε να συνδεθείτε μία φορά με τον δικό σας λογαριασμό Midea (της εφαρμογής MSmartHome) ή να εισαγάγετε χειροκίνητα διακριτικό και κλειδί. Ο κωδικός δεν αποθηκεύεται και ο έλεγχος μένει τοπικός\n•  Διορθώθηκε: μια συσκευή που για λίγο δεν είναι προσβάσιμη δεν κάνει πλέον την εφαρμογή να ζητά νέο διακριτικό από το cloud</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

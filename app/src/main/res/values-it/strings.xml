@@ -436,4 +436,23 @@
     <string name="nav_options">Opzioni</string>
     <string name="nav_scenes">Scenari</string>
     <string name="nav_history">Cronologia</string>
+    <string name="error_token_unavailable">Midea non rilascia più token di accesso tramite la via integrata. Accedi con il tuo account Midea (quello dell\'app MSmartHome) oppure inserisci token e chiave a mano. (%1$s)</string>
+    <string name="account_title">Account Midea</string>
+    <string name="account_intro">Per comunicare con %1$s, ClimaPilot ha bisogno una sola volta di un token di Midea. L\'accesso va cifrato direttamente al server di Midea (mp-prod.appsmb.com, quello dell\'app MSmartHome), non a noi. La password non viene salvata. Dopo, il controllo resta locale sul tuo Wi-Fi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Password</string>
+    <string name="account_sign_in">Accedi</string>
+    <string name="account_manual">Inserisci invece token e chiave</string>
+    <string name="account_use_login">Accedi invece con l\'account Midea</string>
+    <string name="account_manual_hint">Token e chiave di %1$s sono lunghe stringhe esadecimali. Home Assistant li mostra nell\'integrazione Midea, midea-discover di msmart li stampa. Nessuna password necessaria.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Chiave</string>
+    <string name="account_connect">Connetti</string>
+    <string name="account_open">Accedi con l\'account Midea</string>
+    <string name="account_error_login">E-mail o password errate. Si tratta dell\'account dell\'app MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Accesso riuscito, ma questo apparecchio non è nel tuo account Midea. Aggiungilo prima nell\'app MSmartHome, poi riprova. (%1$s)</string>
+    <string name="account_error_rejected">Midea ha fornito un token, ma l\'apparecchio lo rifiuta. È configurato nell\'app MSmartHome proprio con questo account? (%1$s)</string>
+    <string name="account_error_offline">Il server di Midea non è raggiungibile. Per accedere serve internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Corretto: la connessione a un nuovo apparecchio falliva con \"API 9999: system error\". Midea ha chiuso il servizio anonimo di token su cui si basava l\'app. Ora puoi accedere una volta con il tuo account Midea (quello dell\'app MSmartHome) o inserire token e chiave a mano. La password non viene salvata e il controllo resta locale\n•  Corretto: un apparecchio irraggiungibile per un attimo non fa più chiedere all\'app un nuovo token al cloud</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

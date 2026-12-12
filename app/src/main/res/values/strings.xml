@@ -438,4 +438,23 @@
     <string name="nav_options">Options</string>
     <string name="nav_scenes">Scenes</string>
     <string name="nav_history">History</string>
+    <string name="error_token_unavailable">Midea no longer hands out access tokens through the built-in route. Sign in with your own Midea account (the one you use in the MSmartHome app), or enter token and key by hand. (%1$s)</string>
+    <string name="account_title">Midea account</string>
+    <string name="account_intro">To talk to %1$s, ClimaPilot needs a token from Midea once. Your sign-in goes encrypted straight to Midea\'s server (mp-prod.appsmb.com, the one the MSmartHome app uses), not to us. The password is not stored. After that, control stays local on your Wi-Fi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Password</string>
+    <string name="account_sign_in">Sign in</string>
+    <string name="account_manual">Enter token &amp; key instead</string>
+    <string name="account_use_login">Sign in with Midea account instead</string>
+    <string name="account_manual_hint">Token and key for %1$s are long hex strings. Home Assistant shows them in its Midea integration, msmart\'s midea-discover prints them. No password needed.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Key</string>
+    <string name="account_connect">Connect</string>
+    <string name="account_open">Sign in with Midea account</string>
+    <string name="account_error_login">E-mail or password is wrong. This is the account of the MSmartHome app. (%1$s)</string>
+    <string name="account_error_not_in_account">Signed in, but this unit is not in your Midea account. Add it in the MSmartHome app first, then try again. (%1$s)</string>
+    <string name="account_error_rejected">Midea delivered a token, but the unit rejects it. Is it set up in the MSmartHome app with exactly this account? (%1$s)</string>
+    <string name="account_error_offline">Midea\'s server can\'t be reached. Signing in needs internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Fixed: connecting to a new unit failed with \"API 9999: system error\". Midea has shut down the anonymous token service the app relied on. You can now sign in once with your own Midea account (the one of the MSmartHome app) or enter token and key by hand. The password is not stored, and control stays local afterwards\n•  Fixed: a unit that is briefly unreachable no longer makes the app ask the cloud for a new token</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

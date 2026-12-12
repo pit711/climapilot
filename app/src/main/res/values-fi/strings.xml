@@ -399,4 +399,23 @@
     <string name="nav_options">Valinnat</string>
     <string name="nav_scenes">Tilanteet</string>
     <string name="nav_history">Historia</string>
+    <string name="error_token_unavailable">Midea ei enää jaa käyttötunnisteita sisäänrakennettua reittiä. Kirjaudu omalla Midea-tililläsi (MSmartHome-sovelluksen tili) tai syötä tunniste ja avain käsin. (%1$s)</string>
+    <string name="account_title">Midea-tili</string>
+    <string name="account_intro">Jotta ClimaPilot voi puhua laitteelle %1$s, se tarvitsee kerran tunnisteen Midealta. Kirjautuminen kulkee salattuna suoraan Midean palvelimelle (mp-prod.appsmb.com, jota MSmartHome-sovellus käyttää), ei meille. Salasanaa ei tallenneta. Sen jälkeen ohjaus pysyy paikallisena Wi-Fi-verkossasi.</string>
+    <string name="account_email">Sähköposti</string>
+    <string name="account_password">Salasana</string>
+    <string name="account_sign_in">Kirjaudu</string>
+    <string name="account_manual">Syötä tunniste ja avain</string>
+    <string name="account_use_login">Kirjaudu Midea-tilillä</string>
+    <string name="account_manual_hint">Laitteen %1$s tunniste ja avain ovat pitkiä heksamerkkijonoja. Home Assistant näyttää ne Midea-integraatiossa, msmartin midea-discover tulostaa ne. Salasanaa ei tarvita.</string>
+    <string name="account_token">Tunniste</string>
+    <string name="account_key">Avain</string>
+    <string name="account_connect">Yhdistä</string>
+    <string name="account_open">Kirjaudu Midea-tilillä</string>
+    <string name="account_error_login">Väärä sähköposti tai salasana. Kyse on MSmartHome-sovelluksen tilistä. (%1$s)</string>
+    <string name="account_error_not_in_account">Kirjautuminen onnistui, mutta laite ei ole Midea-tililläsi. Lisää se ensin MSmartHome-sovelluksessa ja yritä uudelleen. (%1$s)</string>
+    <string name="account_error_rejected">Midea antoi tunnisteen, mutta laite hylkää sen. Onko laite määritetty MSmartHome-sovelluksessa juuri tällä tilillä? (%1$s)</string>
+    <string name="account_error_offline">Midean palvelimeen ei saada yhteyttä. Kirjautuminen vaatii internetin. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Korjattu: yhdistäminen uuteen laitteeseen epäonnistui virheellä \"API 9999: system error\". Midea on sulkenut anonyymin tunnistepalvelun, johon sovellus nojasi. Nyt voit kirjautua kerran omalla Midea-tililläsi (MSmartHome-sovelluksen tili) tai syöttää tunnisteen ja avaimen käsin. Salasanaa ei tallenneta ja ohjaus pysyy paikallisena\n•  Korjattu: hetkeksi tavoittamaton laite ei enää saa sovellusta pyytämään pilvestä uutta tunnistetta</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

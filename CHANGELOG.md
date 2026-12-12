@@ -2,6 +2,18 @@
 
 All notable changes to **ClimaPilot (Free)** are documented here · Alle wesentlichen Änderungen an **ClimaPilot (Free)**.
 
+## [0.6.11] — 2026-12-12
+
+### 🇬🇧 English
+**Fixed**
+- **Connecting to a new unit failed with "API 9999: system error".** Midea has shut down the anonymous token service of the NetHome Plus cloud that the app used to fetch a unit's access token (mill1000/midea-msmart#290). When that happens, ClimaPilot now offers to sign in once with your own Midea account, the one of the MSmartHome app, and fetches the token from Midea's SmartHome cloud. The password goes only to Midea and is not stored; control stays local on your Wi-Fi afterwards. Alternatively, token and key from Home Assistant or msmart can be entered by hand.
+- **A unit that is briefly unreachable no longer sends the app to the cloud for a new token.** Only a unit that actually rejects the stored token triggers a new one.
+
+### 🇩🇪 Deutsch
+**Behoben**
+- **Das Verbinden mit einer neuen Anlage scheiterte mit „API 9999: system error".** Midea hat den anonymen Token-Dienst der NetHome-Plus-Cloud abgeschaltet, über den die App das Zugangs-Token einer Anlage holte (mill1000/midea-msmart#290). ClimaPilot bietet dann jetzt an, sich einmalig mit dem eigenen Midea-Konto anzumelden, dem der MSmartHome-App, und holt das Token aus Mideas SmartHome-Cloud. Das Passwort geht nur an Midea und wird nicht gespeichert; gesteuert wird danach weiter lokal im WLAN. Alternativ lassen sich Token und Schlüssel aus Home Assistant oder msmart von Hand eintragen.
+- **Ist eine Anlage kurz nicht erreichbar, fragt die App nicht mehr die Cloud nach einem neuen Token.** Nur eine Anlage, die das gespeicherte Token tatsächlich ablehnt, löst ein neues aus.
+
 ## [0.6.10] — 2026-08-16
 
 ### 🇬🇧 English

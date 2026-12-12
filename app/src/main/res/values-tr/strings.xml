@@ -399,4 +399,23 @@
     <string name="nav_options">Seçenekler</string>
     <string name="nav_scenes">Senaryolar</string>
     <string name="nav_history">Geçmiş</string>
+    <string name="error_token_unavailable">Midea artık yerleşik yol üzerinden erişim belirteci vermiyor. Kendi Midea hesabınızla (MSmartHome uygulamasındaki) giriş yapın veya belirteç ile anahtarı elle girin. (%1$s)</string>
+    <string name="account_title">Midea hesabı</string>
+    <string name="account_intro">ClimaPilot\'un %1$s ile konuşabilmesi için Midea\'dan bir kez belirteç alması gerekir. Giriş şifreli olarak doğrudan Midea sunucusuna (mp-prod.appsmb.com, MSmartHome uygulamasının kullandığı) gider, bize değil. Parola saklanmaz. Sonrasında kontrol Wi-Fi üzerinden yerel kalır.</string>
+    <string name="account_email">E-posta</string>
+    <string name="account_password">Parola</string>
+    <string name="account_sign_in">Giriş yap</string>
+    <string name="account_manual">Bunun yerine belirteç ve anahtar gir</string>
+    <string name="account_use_login">Bunun yerine Midea hesabıyla giriş yap</string>
+    <string name="account_manual_hint">%1$s için belirteç ve anahtar uzun onaltılık dizelerdir. Home Assistant bunları Midea entegrasyonunda gösterir, msmart\'ın midea-discover komutu yazdırır. Parola gerekmez.</string>
+    <string name="account_token">Belirteç</string>
+    <string name="account_key">Anahtar</string>
+    <string name="account_connect">Bağlan</string>
+    <string name="account_open">Midea hesabıyla giriş yap</string>
+    <string name="account_error_login">E-posta veya parola yanlış. Söz konusu olan MSmartHome uygulamasının hesabıdır. (%1$s)</string>
+    <string name="account_error_not_in_account">Giriş yapıldı, ancak bu cihaz Midea hesabınızda değil. Önce MSmartHome uygulamasında ekleyin, sonra tekrar deneyin. (%1$s)</string>
+    <string name="account_error_rejected">Midea bir belirteç verdi, ancak cihaz reddediyor. Cihaz MSmartHome uygulamasında tam olarak bu hesapla mı kurulu? (%1$s)</string>
+    <string name="account_error_offline">Midea sunucusuna ulaşılamıyor. Giriş için internet gerekir. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Düzeltildi: yeni bir cihaza bağlanma \"API 9999: system error\" hatasıyla başarısız oluyordu. Midea, uygulamanın dayandığı anonim belirteç hizmetini kapattı. Artık kendi Midea hesabınızla (MSmartHome uygulamasındaki) bir kez giriş yapabilir veya belirteç ile anahtarı elle girebilirsiniz. Parola saklanmaz ve kontrol yerel kalır\n•  Düzeltildi: kısa süre ulaşılamayan bir cihaz artık uygulamanın buluttan yeni belirteç istemesine yol açmıyor</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

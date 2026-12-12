@@ -399,4 +399,23 @@
     <string name="nav_options">Opțiuni</string>
     <string name="nav_scenes">Scene</string>
     <string name="nav_history">Istoric</string>
+    <string name="error_token_unavailable">Midea nu mai eliberează tokenuri de acces pe calea integrată. Conectează-te cu propriul cont Midea (cel din aplicația MSmartHome) sau introdu manual tokenul și cheia. (%1$s)</string>
+    <string name="account_title">Cont Midea</string>
+    <string name="account_intro">Pentru a comunica cu %1$s, ClimaPilot are nevoie o singură dată de un token de la Midea. Autentificarea merge criptat direct la serverul Midea (mp-prod.appsmb.com, cel folosit de aplicația MSmartHome), nu la noi. Parola nu este salvată. Apoi controlul rămâne local, prin Wi-Fi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Parolă</string>
+    <string name="account_sign_in">Conectare</string>
+    <string name="account_manual">Introdu mai bine token și cheie</string>
+    <string name="account_use_login">Conectează-te mai bine cu contul Midea</string>
+    <string name="account_manual_hint">Tokenul și cheia pentru %1$s sunt șiruri hexazecimale lungi. Home Assistant le afișează în integrarea Midea, iar midea-discover din msmart le tipărește. Nu e nevoie de parolă.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Cheie</string>
+    <string name="account_connect">Conectează</string>
+    <string name="account_open">Conectare cu contul Midea</string>
+    <string name="account_error_login">E-mail sau parolă greșite. Este vorba de contul aplicației MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Conectat, dar acest aparat nu este în contul tău Midea. Adaugă-l mai întâi în aplicația MSmartHome, apoi încearcă din nou. (%1$s)</string>
+    <string name="account_error_rejected">Midea a livrat un token, dar aparatul îl respinge. Este configurat în aplicația MSmartHome exact cu acest cont? (%1$s)</string>
+    <string name="account_error_offline">Serverul Midea nu poate fi accesat. Autentificarea necesită internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Remediat: conectarea la un aparat nou eșua cu \"API 9999: system error\". Midea a oprit serviciul anonim de tokenuri pe care se baza aplicația. Acum te poți conecta o dată cu propriul cont Midea (cel din aplicația MSmartHome) sau poți introduce manual tokenul și cheia. Parola nu este salvată, iar controlul rămâne local\n•  Remediat: un aparat inaccesibil pentru scurt timp nu mai face aplicația să ceară cloudului un token nou</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

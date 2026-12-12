@@ -399,4 +399,23 @@
     <string name="nav_options">Opciók</string>
     <string name="nav_scenes">Jelenetek</string>
     <string name="nav_history">Előzmények</string>
+    <string name="error_token_unavailable">A Midea a beépített úton már nem ad ki hozzáférési tokent. Jelentkezz be a saját Midea-fiókoddal (az MSmartHome alkalmazásé), vagy add meg kézzel a tokent és a kulcsot. (%1$s)</string>
+    <string name="account_title">Midea-fiók</string>
+    <string name="account_intro">Ahhoz, hogy a ClimaPilot beszélhessen ezzel: %1$s, egyszer szüksége van egy Midea-tokenre. A bejelentkezés titkosítva közvetlenül a Midea szerverére megy (mp-prod.appsmb.com, ezt használja az MSmartHome alkalmazás), nem hozzánk. A jelszót nem tároljuk. Utána a vezérlés helyben, a Wi-Fi-n marad.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Jelszó</string>
+    <string name="account_sign_in">Bejelentkezés</string>
+    <string name="account_manual">Inkább token és kulcs megadása</string>
+    <string name="account_use_login">Inkább bejelentkezés Midea-fiókkal</string>
+    <string name="account_manual_hint">A(z) %1$s tokenje és kulcsa hosszú hexadecimális karakterlánc. A Home Assistant a Midea-integrációban mutatja, az msmart midea-discover parancsa kiírja őket. Jelszó nem kell.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Kulcs</string>
+    <string name="account_connect">Csatlakozás</string>
+    <string name="account_open">Bejelentkezés Midea-fiókkal</string>
+    <string name="account_error_login">Hibás e-mail vagy jelszó. Az MSmartHome alkalmazás fiókjáról van szó. (%1$s)</string>
+    <string name="account_error_not_in_account">A bejelentkezés sikerült, de ez a készülék nincs a Midea-fiókodban. Előbb add hozzá az MSmartHome alkalmazásban, majd próbáld újra. (%1$s)</string>
+    <string name="account_error_rejected">A Midea adott tokent, de a készülék elutasítja. Pontosan ezzel a fiókkal van beállítva az MSmartHome alkalmazásban? (%1$s)</string>
+    <string name="account_error_offline">A Midea szervere nem érhető el. A bejelentkezéshez internet kell. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Javítva: az új készülékhez való csatlakozás \"API 9999: system error\" hibával meghiúsult. A Midea leállította azt az anonim tokenszolgáltatást, amelyre az alkalmazás épült. Most egyszer bejelentkezhetsz a saját Midea-fiókoddal (az MSmartHome alkalmazásé), vagy kézzel megadhatod a tokent és a kulcsot. A jelszót nem tároljuk, a vezérlés helyi marad\n•  Javítva: egy rövid ideig elérhetetlen készülék miatt az alkalmazás már nem kér új tokent a felhőtől</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

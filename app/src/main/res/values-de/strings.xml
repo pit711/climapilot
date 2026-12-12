@@ -435,4 +435,23 @@
     <string name="nav_options">Optionen</string>
     <string name="nav_scenes">Szenen</string>
     <string name="nav_history">Verlauf</string>
+    <string name="error_token_unavailable">Midea gibt über den eingebauten Zugang keine Zugangs-Tokens mehr aus. Melde dich mit deinem eigenen Midea-Konto an (dem der MSmartHome-App) oder trage Token und Schlüssel von Hand ein. (%1$s)</string>
+    <string name="account_title">Midea-Konto</string>
+    <string name="account_intro">Um mit %1$s zu sprechen, braucht ClimaPilot einmalig einen Token von Midea. Die Anmeldung geht verschlüsselt direkt an den Midea-Server (mp-prod.appsmb.com, den auch die MSmartHome-App nutzt), nicht an uns. Das Passwort wird nicht gespeichert. Danach wird nur noch lokal im WLAN gesteuert.</string>
+    <string name="account_email">E-Mail</string>
+    <string name="account_password">Passwort</string>
+    <string name="account_sign_in">Anmelden</string>
+    <string name="account_manual">Stattdessen Token &amp; Schlüssel eintragen</string>
+    <string name="account_use_login">Stattdessen mit Midea-Konto anmelden</string>
+    <string name="account_manual_hint">Token und Schlüssel für %1$s sind lange Hex-Zeichenfolgen. Home Assistant zeigt sie in der Midea-Integration, midea-discover aus msmart gibt sie aus. Kein Passwort nötig.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Schlüssel</string>
+    <string name="account_connect">Verbinden</string>
+    <string name="account_open">Mit Midea-Konto anmelden</string>
+    <string name="account_error_login">E-Mail oder Passwort stimmt nicht. Gemeint ist das Konto der MSmartHome-App. (%1$s)</string>
+    <string name="account_error_not_in_account">Die Anmeldung hat geklappt, aber diese Anlage ist nicht in deinem Midea-Konto. Füge sie zuerst in der MSmartHome-App hinzu und versuche es dann erneut. (%1$s)</string>
+    <string name="account_error_rejected">Midea hat einen Token geliefert, aber die Anlage lehnt ihn ab. Ist sie in der MSmartHome-App mit genau diesem Konto eingerichtet? (%1$s)</string>
+    <string name="account_error_offline">Der Midea-Server ist nicht erreichbar. Für die Anmeldung wird Internet gebraucht. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Behoben: Das Verbinden mit einer neuen Anlage scheiterte mit „API 9999: system error“. Midea hat den anonymen Token-Dienst abgeschaltet, auf den die App angewiesen war. Jetzt meldest du dich einmalig mit deinem eigenen Midea-Konto an (dem der MSmartHome-App) oder trägst Token und Schlüssel von Hand ein. Das Passwort wird nicht gespeichert, gesteuert wird danach weiter lokal\n•  Behoben: Ist eine Anlage kurz nicht erreichbar, fragt die App nicht mehr unnötig die Cloud nach einem neuen Token</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

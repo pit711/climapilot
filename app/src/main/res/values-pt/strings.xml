@@ -436,4 +436,23 @@
     <string name="nav_options">Opções</string>
     <string name="nav_scenes">Cenários</string>
     <string name="nav_history">Histórico</string>
+    <string name="error_token_unavailable">A Midea já não fornece tokens de acesso pela via integrada. Inicie sessão com a sua própria conta Midea (a da app MSmartHome) ou introduza o token e a chave manualmente. (%1$s)</string>
+    <string name="account_title">Conta Midea</string>
+    <string name="account_intro">Para comunicar com %1$s, o ClimaPilot precisa uma vez de um token da Midea. O início de sessão vai cifrado diretamente para o servidor da Midea (mp-prod.appsmb.com, o da app MSmartHome), não para nós. A palavra-passe não é guardada. Depois, o controlo continua local na sua rede Wi-Fi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Palavra-passe</string>
+    <string name="account_sign_in">Iniciar sessão</string>
+    <string name="account_manual">Introduzir token e chave</string>
+    <string name="account_use_login">Iniciar sessão com a conta Midea</string>
+    <string name="account_manual_hint">O token e a chave de %1$s são longas cadeias hexadecimais. O Home Assistant mostra-os na integração Midea e o midea-discover do msmart imprime-os. Não é precisa palavra-passe.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Chave</string>
+    <string name="account_connect">Ligar</string>
+    <string name="account_open">Iniciar sessão com a conta Midea</string>
+    <string name="account_error_login">E-mail ou palavra-passe incorretos. Trata-se da conta da app MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Sessão iniciada, mas este aparelho não está na sua conta Midea. Adicione-o primeiro na app MSmartHome e tente de novo. (%1$s)</string>
+    <string name="account_error_rejected">A Midea forneceu um token, mas o aparelho rejeita-o. Está configurado na app MSmartHome exatamente com esta conta? (%1$s)</string>
+    <string name="account_error_offline">O servidor da Midea não está acessível. O início de sessão precisa de internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Corrigido: ligar a um aparelho novo falhava com \"API 9999: system error\". A Midea encerrou o serviço anónimo de tokens de que a app dependia. Agora pode iniciar sessão uma vez com a sua própria conta Midea (a da app MSmartHome) ou introduzir o token e a chave manualmente. A palavra-passe não é guardada e o controlo continua local\n•  Corrigido: um aparelho momentaneamente inacessível já não faz a app pedir um novo token à nuvem</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

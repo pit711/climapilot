@@ -399,4 +399,23 @@
     <string name="nav_options">Опции</string>
     <string name="nav_scenes">Сценарии</string>
     <string name="nav_history">История</string>
+    <string name="error_token_unavailable">Midea больше не выдаёт токены доступа встроенным способом. Войдите со своей учётной записью Midea (из приложения MSmartHome) или введите токен и ключ вручную. (%1$s)</string>
+    <string name="account_title">Учётная запись Midea</string>
+    <string name="account_intro">Чтобы общаться с %1$s, ClimaPilot один раз нужен токен от Midea. Вход идёт в зашифрованном виде прямо на сервер Midea (mp-prod.appsmb.com, тот же, что у MSmartHome), а не к нам. Пароль не сохраняется. Дальше управление остаётся локальным через Wi-Fi.</string>
+    <string name="account_email">Эл. почта</string>
+    <string name="account_password">Пароль</string>
+    <string name="account_sign_in">Войти</string>
+    <string name="account_manual">Вместо этого ввести токен и ключ</string>
+    <string name="account_use_login">Вместо этого войти с учётной записью Midea</string>
+    <string name="account_manual_hint">Токен и ключ для %1$s — длинные шестнадцатеричные строки. Home Assistant показывает их в интеграции Midea, midea-discover из msmart их выводит. Пароль не нужен.</string>
+    <string name="account_token">Токен</string>
+    <string name="account_key">Ключ</string>
+    <string name="account_connect">Подключить</string>
+    <string name="account_open">Войти с учётной записью Midea</string>
+    <string name="account_error_login">Неверная эл. почта или пароль. Имеется в виду учётная запись приложения MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Вход выполнен, но этого устройства нет в вашей учётной записи Midea. Сначала добавьте его в приложении MSmartHome, затем попробуйте снова. (%1$s)</string>
+    <string name="account_error_rejected">Midea выдала токен, но устройство его отклоняет. Настроено ли оно в MSmartHome именно с этой учётной записью? (%1$s)</string>
+    <string name="account_error_offline">Сервер Midea недоступен. Для входа нужен интернет. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Исправлено: подключение к новому устройству завершалось ошибкой \"API 9999: system error\". Midea закрыла анонимную службу токенов, на которую опиралось приложение. Теперь можно один раз войти со своей учётной записью Midea (из MSmartHome) или ввести токен и ключ вручную. Пароль не сохраняется, а управление остаётся локальным\n•  Исправлено: устройство, недоступное на мгновение, больше не заставляет приложение запрашивать у облака новый токен</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

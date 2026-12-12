@@ -14,6 +14,9 @@ import com.climapilot.free.midea.Group2Data
 import com.climapilot.free.midea.Group7Data
 import com.climapilot.free.midea.MideaAc
 import com.climapilot.free.midea.MideaAcSession
+import com.climapilot.free.midea.MideaCloudAccountError
+import com.climapilot.free.midea.MideaProtocolError
+import com.climapilot.free.midea.MideaTokenUnavailableError
 import com.climapilot.free.midea.MideaDevice
 import com.climapilot.free.midea.MideaDiscovery
 import com.climapilot.free.ir.IrRemote
@@ -531,56 +534,132 @@ class AcViewModel(app: Application) : AndroidViewModel(app) {
         devices = (devices.filterNot { it.ip == ip } + dev)
     }
 
+    // EN: Set when no cloud would hand out a token for this unit; the UI then offers the user's own
+    //     Midea account or a manual token. DE: Gesetzt, wenn keine Cloud ein Token für diese Anlage
+    //     herausgibt; die UI bietet dann das eigene Midea-Konto oder einen manuellen Token an.
+    var accountLoginFor by mutableStateOf<MideaDevice?>(null); private set
+    // EN: The unit whose token could not be fetched, so the error card can reopen the dialog.
+    // DE: Die Anlage, für die kein Token kam, damit die Fehlerkarte den Dialog wieder öffnen kann.
+    var tokenFailedDevice by mutableStateOf<MideaDevice?>(null); private set
+
+    fun openAccountLogin(device: MideaDevice) { accountLoginFor = device }
+
     fun connect(device: MideaDevice) {
         error = null
+        tokenFailedDevice = null
         status = Status.Connecting
         viewModelScope.launch {
             try {
                 stopRefresh()
                 session?.close()
-                // EN: Use the cached token/key if we have one (offline), and persist any fresh one.
-                // DE: Falls vorhanden, das gecachte Token/Schlüssel nutzen (offline) und ein frisches speichern.
-                val ctx = getApplication<Application>()
-                val s = MideaAcSession(
-                    device,
-                    // EN: Match cached creds by id OR ip (issue #8: imported tokens may use a different id encoding). DE: Gecachte Zugangsdaten per ID ODER IP finden (Issue #8: importierte Tokens nutzen evtl. eine andere ID-Kodierung).
-                    cachedCreds = TokenRepo.load(ctx, device.id, device.ip),
-                    onCredsFetched = { t, k -> TokenRepo.save(ctx, device.id, device.name, device.ip, device.port, t, k) },
-                )
+                val s = newSession(device)
                 s.connect()
-                // EN: Carry the persisted beep preference into the new session so power on/off keeps
-                //     chirping after a (re)connect — otherwise a fresh session always starts silent.
-                // DE: Die gespeicherte Beep-Einstellung in die neue Sitzung übernehmen, damit Ein/Aus auch
-                //     nach einem (Neu-)Connect quittiert — sonst startet eine frische Sitzung immer stumm.
-                s.beep = beep
-                session = s
-                connectedDevice = device
-                status = Status.Connected
-                // EN: Load this unit's temperature calibration before the first read, so the very first
-                //     reading shown is already corrected. DE: Die Temperatur-Kalibrierung dieses Geräts vor
-                //     dem ersten Lesen laden, damit schon der erste angezeigte Wert korrigiert ist.
-                indoorOffset = SettingsRepo.indoorOffset(ctx, device.id)
-                // EN: pull current state + capabilities right away / DE: aktuellen Zustand + Fähigkeiten sofort abrufen
-                val caps = s.queryCapabilities()
-                rateLevels = caps?.rateLevels ?: 0
-                capAnion = caps?.anion == true
-                capSelfClean = caps?.selfClean == true
-                capOutSilent = caps?.outSilent == true
-                // EN: Read back the ACTUAL outdoor-silent state so the toggle matches the device after a
-                //     (re)connect (issue #6). It's a capability-gated property, not part of the basic state.
-                // DE: Den ECHTEN Außengerät-Leise-Zustand zurücklesen, damit der Schalter nach einem
-                //     (Neu-)Connect zum Gerät passt (Issue #6). Kapazitätsabhängige Eigenschaft, nicht im Basiszustand.
-                if (capOutSilent) s.queryOutdoorSilent()?.let { outSilent = it }
-                refreshOnce()
-                live?.let { syncFromState(it) }
-                startRefresh()
-                publishWidget()
+                adopt(s, device)
             } catch (e: Exception) {
                 status = Status.Error
-                error = getApplication<Application>().getString(R.string.error_connect, e.message ?: "")
+                val ctx = getApplication<Application>()
+                error = if (e is MideaTokenUnavailableError) {
+                    accountLoginFor = device
+                    tokenFailedDevice = device
+                    ctx.getString(R.string.error_token_unavailable, e.message ?: "")
+                } else {
+                    ctx.getString(R.string.error_connect, e.message ?: "")
+                }
                 session?.close(); session = null; connectedDevice = null
             }
         }
+    }
+
+    /**
+     * EN: Fetch token + key through the user's own Midea account (MSmartHome app) and connect. The
+     *     password is used for this one request and never stored. Returns null on success, otherwise
+     *     a user-facing error text for the login dialog.
+     * DE: Token + Schlüssel über das eigene Midea-Konto (MSmartHome-App) holen und verbinden. Das
+     *     Passwort dient nur dieser einen Anfrage und wird nie gespeichert. Gibt bei Erfolg null zurück,
+     *     sonst einen Fehlertext für den Anmeldedialog.
+     */
+    suspend fun connectWithMideaAccount(device: MideaDevice, account: String, password: String): String? {
+        val ctx = getApplication<Application>()
+        error = null
+        status = Status.Connecting
+        return try {
+            stopRefresh()
+            session?.close()
+            val s = newSession(device)
+            s.connectWithAccount(account, password)
+            accountLoginFor = null
+            tokenFailedDevice = null
+            adopt(s, device)
+            null
+        } catch (e: Exception) {
+            status = Status.Error
+            session?.close(); session = null; connectedDevice = null
+            val raw = e.message ?: e.javaClass.simpleName
+            when {
+                e is MideaCloudAccountError && e.isWrongLogin -> ctx.getString(R.string.account_error_login, raw)
+                e is MideaCloudAccountError && e.isNotInAccount -> ctx.getString(R.string.account_error_not_in_account, raw)
+                e is MideaProtocolError -> ctx.getString(R.string.account_error_rejected, raw)
+                e is java.io.IOException && e !is java.net.SocketTimeoutException && e !is java.net.ConnectException ->
+                    ctx.getString(R.string.account_error_offline, raw)
+                else -> ctx.getString(R.string.error_connect, raw)
+            }.also { error = it }
+        }
+    }
+
+    /**
+     * EN: Use a token/key the user brought from an existing local setup (Home Assistant, msmart).
+     * DE: Ein Token/Schlüssel aus einer bestehenden lokalen Einrichtung (Home Assistant, msmart) verwenden.
+     */
+    fun useManualCreds(device: MideaDevice, token: String, key: String) {
+        TokenRepo.save(getApplication(), device.id, device.name, device.ip, device.port,
+            token.trim().lowercase(), key.trim().lowercase())
+        accountLoginFor = null
+        connect(device)
+    }
+
+    fun dismissAccountLogin() { accountLoginFor = null }
+
+    /** EN: A session that reuses and persists the stored token. DE: Eine Sitzung, die das gespeicherte Token nutzt und speichert. */
+    private fun newSession(device: MideaDevice): MideaAcSession {
+        val ctx = getApplication<Application>()
+        return MideaAcSession(
+            device,
+            // EN: Match cached creds by id OR ip (issue #8: imported tokens may use a different id encoding). DE: Gecachte Zugangsdaten per ID ODER IP finden (Issue #8: importierte Tokens nutzen evtl. eine andere ID-Kodierung).
+            cachedCreds = TokenRepo.load(ctx, device.id, device.ip),
+            onCredsFetched = { t, k -> TokenRepo.save(ctx, device.id, device.name, device.ip, device.port, t, k) },
+        )
+    }
+
+    /** EN: Make a freshly authenticated session the live one. DE: Eine frisch authentifizierte Sitzung zur aktiven machen. */
+    private suspend fun adopt(s: MideaAcSession, device: MideaDevice) {
+        val ctx = getApplication<Application>()
+        // EN: Carry the persisted beep preference into the new session so power on/off keeps
+        //     chirping after a (re)connect — otherwise a fresh session always starts silent.
+        // DE: Die gespeicherte Beep-Einstellung in die neue Sitzung übernehmen, damit Ein/Aus auch
+        //     nach einem (Neu-)Connect quittiert — sonst startet eine frische Sitzung immer stumm.
+        s.beep = beep
+        session = s
+        connectedDevice = device
+        status = Status.Connected
+        // EN: Load this unit's temperature calibration before the first read, so the very first
+        //     reading shown is already corrected. DE: Die Temperatur-Kalibrierung dieses Geräts vor
+        //     dem ersten Lesen laden, damit schon der erste angezeigte Wert korrigiert ist.
+        indoorOffset = SettingsRepo.indoorOffset(ctx, device.id)
+        // EN: pull current state + capabilities right away / DE: aktuellen Zustand + Fähigkeiten sofort abrufen
+        val caps = s.queryCapabilities()
+        rateLevels = caps?.rateLevels ?: 0
+        capAnion = caps?.anion == true
+        capSelfClean = caps?.selfClean == true
+        capOutSilent = caps?.outSilent == true
+        // EN: Read back the ACTUAL outdoor-silent state so the toggle matches the device after a
+        //     (re)connect (issue #6). It's a capability-gated property, not part of the basic state.
+        // DE: Den ECHTEN Außengerät-Leise-Zustand zurücklesen, damit der Schalter nach einem
+        //     (Neu-)Connect zum Gerät passt (Issue #6). Kapazitätsabhängige Eigenschaft, nicht im Basiszustand.
+        if (capOutSilent) s.queryOutdoorSilent()?.let { outSilent = it }
+        refreshOnce()
+        live?.let { syncFromState(it) }
+        startRefresh()
+        publishWidget()
     }
 
     /**

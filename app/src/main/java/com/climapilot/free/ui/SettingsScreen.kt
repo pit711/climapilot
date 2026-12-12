@@ -609,6 +609,7 @@ private fun BetaCard(vm: AcViewModel) {
  *     kopierter Blöcke — eine neue Version ist damit eine Zeile.
  */
 private val CHANGELOG = listOf(
+    R.string.changelog_0_6_11_title to R.string.changelog_0_6_11_body,
     R.string.changelog_0_6_10_title to R.string.changelog_0_6_10_body,
     R.string.changelog_0_6_9_title to R.string.changelog_0_6_9_body,
     R.string.changelog_0_6_7_title to R.string.changelog_0_6_7_body,

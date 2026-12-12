@@ -202,6 +202,14 @@ fun DevicesScreen(vm: AcViewModel, onOpenSettings: () -> Unit = {}) {
                             color = cs.onErrorContainer,
                             fontSize = 14.sp,
                         )
+                        // EN: The dialog can be dismissed; this brings it back for the unit that failed.
+                        // DE: Der Dialog lässt sich schließen; hiermit kommt er für die gescheiterte Anlage zurück.
+                        vm.tokenFailedDevice?.let { dev ->
+                            TextButton(
+                                onClick = { vm.openAccountLogin(dev) },
+                                modifier = Modifier.padding(start = 8.dp, bottom = 4.dp),
+                            ) { Text(stringResource(R.string.account_open), color = cs.onErrorContainer) }
+                        }
                     }
                 }
             }
@@ -216,6 +224,8 @@ fun DevicesScreen(vm: AcViewModel, onOpenSettings: () -> Unit = {}) {
         }
       }
     }
+
+    vm.accountLoginFor?.let { dev -> MideaAccountDialog(vm, dev) }
 
     editing?.let { entry ->
         DeviceEditDialog(

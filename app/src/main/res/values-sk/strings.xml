@@ -399,4 +399,23 @@
     <string name="nav_options">Možnosti</string>
     <string name="nav_scenes">Scény</string>
     <string name="nav_history">História</string>
+    <string name="error_token_unavailable">Midea už nevydáva prístupové tokeny vstavanou cestou. Prihláste sa vlastným účtom Midea (tým z aplikácie MSmartHome) alebo zadajte token a kľúč ručne. (%1$s)</string>
+    <string name="account_title">Účet Midea</string>
+    <string name="account_intro">Aby mohol ClimaPilot hovoriť so zariadením %1$s, potrebuje raz token od Midea. Prihlásenie ide šifrovane priamo na server Midea (mp-prod.appsmb.com, ktorý používa aplikácia MSmartHome), nie k nám. Heslo sa neukladá. Potom sa ovláda len lokálne cez Wi-Fi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Heslo</string>
+    <string name="account_sign_in">Prihlásiť</string>
+    <string name="account_manual">Radšej zadať token a kľúč</string>
+    <string name="account_use_login">Radšej sa prihlásiť účtom Midea</string>
+    <string name="account_manual_hint">Token a kľúč pre %1$s sú dlhé hexadecimálne reťazce. Home Assistant ich ukazuje v integrácii Midea, midea-discover z msmart ich vypíše. Heslo nie je potrebné.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Kľúč</string>
+    <string name="account_connect">Pripojiť</string>
+    <string name="account_open">Prihlásiť účtom Midea</string>
+    <string name="account_error_login">Nesprávny e-mail alebo heslo. Ide o účet aplikácie MSmartHome. (%1$s)</string>
+    <string name="account_error_not_in_account">Prihlásenie prebehlo, ale toto zariadenie nie je vo vašom účte Midea. Najprv ho pridajte v aplikácii MSmartHome a skúste to znova. (%1$s)</string>
+    <string name="account_error_rejected">Midea dodala token, ale zariadenie ho odmieta. Je nastavené v aplikácii MSmartHome práve s týmto účtom? (%1$s)</string>
+    <string name="account_error_offline">Server Midea nie je dostupný. Prihlásenie vyžaduje internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Opravené: pripojenie k novému zariadeniu zlyhávalo s chybou \"API 9999: system error\". Midea vypla anonymnú službu tokenov, na ktorej aplikácia závisela. Teraz sa môžete raz prihlásiť vlastným účtom Midea (tým z aplikácie MSmartHome) alebo zadať token a kľúč ručne. Heslo sa neukladá a ovládanie zostáva lokálne\n•  Opravené: krátko nedostupné zariadenie už nenúti aplikáciu žiadať cloud o nový token</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>

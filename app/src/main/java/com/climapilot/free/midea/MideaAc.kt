@@ -552,6 +552,14 @@ data class AcCapabilities(
     val outSilent: Boolean = false,
 )
 
+/**
+ * EN: No cloud would hand out a token for the unit; the unit itself never got to answer. The fix is a
+ *     different token source: the user's own Midea account or a token from Home Assistant/msmart.
+ * DE: Keine Cloud hat ein Token für die Anlage herausgegeben; die Anlage selbst kam nie zu Wort.
+ *     Abhilfe ist eine andere Token-Quelle: das eigene Midea-Konto oder ein Token aus Home Assistant/msmart.
+ */
+class MideaTokenUnavailableError(msg: String) : Exception(msg)
+
 /** EN: Connection state for the UI. / DE: Verbindungszustand für die UI. */
 enum class MideaConnState { Idle, Discovering, Connecting, Connected, Error }
 
@@ -612,17 +620,20 @@ class MideaAcSession(
                 lan.connectAndAuthenticate(t, k)
                 token = t; key = k
                 return
+            } catch (e: java.io.IOException) {
+                // EN: Unreachable or busy unit. A fresh token cannot fix that, and asking the cloud would
+                //     turn a network hiccup into a false "no token, sign in with your Midea account".
+                // DE: Anlage nicht erreichbar oder belegt. Ein neues Token hilft da nicht, und die Cloud zu
+                //     fragen machte aus einem Netzaussetzer ein falsches „kein Token, mit Midea-Konto anmelden".
+                throw e
             } catch (_: Exception) {
-                // EN: ignore and try the cloud / DE: ignorieren und die Cloud versuchen
+                // EN: The unit refused or garbled the handshake: the token is stale, fetch a fresh one.
+                // DE: Die Anlage hat den Handshake abgelehnt oder verstümmelt: Token veraltet, frisch holen.
             }
         }
         var lastError: Exception? = null
-        for (endian in listOf("little", "big")) {
-            val idBytes = ByteArray(6) {
-                if (endian == "little") ((device.id shr (8 * it)) and 0xFF).toByte()
-                else ((device.id shr (8 * (5 - it))) and 0xFF).toByte()
-            }
-            val udpid = MideaCrypto.udpid(idBytes).joinToString("") { "%02x".format(it) }
+        var cloudOnly = true   // EN: every failure came from the cloud, the unit never answered / DE: jeder Fehler kam aus der Cloud, die Anlage kam nie zu Wort
+        for (udpid in udpidCandidates()) {
             try {
                 val (t, k) = cloud.getToken(udpid)
                 lan.connectAndAuthenticate(t, k)
@@ -631,9 +642,65 @@ class MideaAcSession(
                 return
             } catch (e: Exception) {
                 lastError = e
+                if (e !is MideaCloudError) cloudOnly = false
+            }
+        }
+        // EN: NetHome Plus answers getToken with "9999 system error" for everyone since late August 2026
+        //     (msmart issue #290). That is no verdict of the unit, so say so: the app then offers the
+        //     user's own Midea account or a manual token instead of a dead end.
+        // DE: NetHome Plus beantwortet getToken seit Ende August 2026 für alle mit „9999 system error"
+        //     (msmart Issue #290). Das ist kein Urteil der Anlage; die App bietet dann das eigene
+        //     Midea-Konto oder einen manuellen Token an statt einer Sackgasse.
+        if (cloudOnly && lastError != null) throw MideaTokenUnavailableError(lastError.message ?: "")
+        throw lastError ?: MideaProtocolError("Authentifizierung fehlgeschlagen")
+    }
+
+    /**
+     * EN: Connect with a token fetched through the user's OWN Midea account (SmartHome cloud, the
+     *     backend of the MSmartHome app). The token is only handed to [onCredsFetched] (persisted)
+     *     after the unit accepted the handshake, because the cloud also returns a plausible pair for
+     *     the wrong udpid byte order (msmart issue #291).
+     *     Throws [MideaCloudAccountError] (wrong login / unit not in account), IOException (no internet
+     *     or unit unreachable) or [MideaProtocolError] (unit rejected the token).
+     * DE: Mit einem Token verbinden, das über das EIGENE Midea-Konto des Nutzers geholt wird. Das Token
+     *     geht erst an [onCredsFetched] (wird gespeichert), wenn die Anlage den Handshake angenommen
+     *     hat, weil die Cloud auch für die falsche udpid-Bytefolge ein plausibles Paar liefert.
+     */
+    suspend fun connectWithAccount(account: String, password: String) {
+        if (device.version != 3) {
+            throw MideaProtocolError("Nur V3-Geräte werden unterstützt (Gerät meldet V${device.version}).")
+        }
+        val accountCloud = MideaSmartHomeCloud(account, password)
+        var lastError: Exception? = null
+        for (udpid in udpidCandidates()) {
+            val (t, k) = try {
+                accountCloud.getToken(udpid, device.id)
+            } catch (e: MideaCloudAccountError) {
+                if (e.isWrongLogin || e.isNotInAccount) throw e   // EN: same for both byte orders / DE: gilt für beide Bytefolgen
+                lastError = e; continue
+            }
+            try {
+                lan.connectAndAuthenticate(t, k)
+                token = t; key = k
+                onCredsFetched?.invoke(t, k)
+                return
+            } catch (e: Exception) {
+                lastError = e
             }
         }
         throw lastError ?: MideaProtocolError("Authentifizierung fehlgeschlagen")
+    }
+
+    /**
+     * EN: The udpid for both byte orders of the device id; units differ, so both are tried.
+     * DE: Die udpid für beide Bytefolgen der Geräte-ID; Geräte unterscheiden sich, also werden beide probiert.
+     */
+    private fun udpidCandidates(): List<String> = listOf(true, false).map { little ->
+        val idBytes = ByteArray(6) {
+            if (little) ((device.id shr (8 * it)) and 0xFF).toByte()
+            else ((device.id shr (8 * (5 - it))) and 0xFF).toByte()
+        }
+        MideaCrypto.udpid(idBytes).joinToString("") { "%02x".format(it) }
     }
 
     /**

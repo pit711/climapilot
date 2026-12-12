@@ -399,4 +399,23 @@
     <string name="nav_options">Funktioner</string>
     <string name="nav_scenes">Scener</string>
     <string name="nav_history">Historik</string>
+    <string name="error_token_unavailable">Midea udleverer ikke længere adgangstokens via den indbyggede vej. Log ind med din egen Midea-konto (den i MSmartHome-appen), eller indtast token og nøgle manuelt. (%1$s)</string>
+    <string name="account_title">Midea-konto</string>
+    <string name="account_intro">For at tale med %1$s skal ClimaPilot én gang have et token fra Midea. Login sendes krypteret direkte til Mideas server (mp-prod.appsmb.com, den som MSmartHome-appen bruger), ikke til os. Adgangskoden gemmes ikke. Derefter styres der lokalt via dit wifi.</string>
+    <string name="account_email">E-mail</string>
+    <string name="account_password">Adgangskode</string>
+    <string name="account_sign_in">Log ind</string>
+    <string name="account_manual">Indtast hellere token og nøgle</string>
+    <string name="account_use_login">Log hellere ind med Midea-konto</string>
+    <string name="account_manual_hint">Token og nøgle til %1$s er lange hex-strenge. Home Assistant viser dem i Midea-integrationen, msmarts midea-discover udskriver dem. Ingen adgangskode nødvendig.</string>
+    <string name="account_token">Token</string>
+    <string name="account_key">Nøgle</string>
+    <string name="account_connect">Forbind</string>
+    <string name="account_open">Log ind med Midea-konto</string>
+    <string name="account_error_login">Forkert e-mail eller adgangskode. Det er kontoen i MSmartHome-appen. (%1$s)</string>
+    <string name="account_error_not_in_account">Logget ind, men enheden er ikke på din Midea-konto. Tilføj den først i MSmartHome-appen, og prøv igen. (%1$s)</string>
+    <string name="account_error_rejected">Midea leverede et token, men enheden afviser det. Er den sat op i MSmartHome-appen med netop denne konto? (%1$s)</string>
+    <string name="account_error_offline">Mideas server kan ikke nås. Login kræver internet. (%1$s)</string>
+    <string name="changelog_0_6_11_body">•  Rettet: forbindelse til en ny enhed mislykkedes med \"API 9999: system error\". Midea har lukket den anonyme tokentjeneste, som appen var afhængig af. Nu kan du logge ind én gang med din egen Midea-konto (den i MSmartHome-appen) eller indtaste token og nøgle manuelt. Adgangskoden gemmes ikke, og styringen forbliver lokal\n•  Rettet: en enhed, der kortvarigt ikke kan nås, får ikke længere appen til at bede skyen om et nyt token</string>
+    <string name="changelog_0_6_11_title">Version 0.6.11</string>
 </resources>
